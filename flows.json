@@ -1,13 +1,13 @@
 [
     {
-        "id": "tab-pth-hub",
+        "id": "f1e2d3c4b5a60001",
         "type": "tab",
         "label": "PT-RH Hub",
         "disabled": false,
         "info": ""
     },
     {
-        "id": "mqtt-broker",
+        "id": "f1e2d3c4b5a60002",
         "type": "mqtt-broker",
         "name": "Mosquitto Local",
         "broker": "localhost",
@@ -36,91 +36,91 @@
         "willMsg": {}
     },
     {
-        "id": "ui-tab",
+        "id": "f1e2d3c4b5a60003",
         "type": "ui_tab",
         "name": "PT-RH Hub",
         "icon": "dashboard",
         "order": 1
     },
     {
-        "id": "ui-group-pressure",
+        "id": "f1e2d3c4b5a60004",
         "type": "ui_group",
         "name": "Pressure (PSI)",
-        "tab": "ui-tab",
+        "tab": "f1e2d3c4b5a60003",
         "order": 1,
         "disp": true,
         "width": "12"
     },
     {
-        "id": "ui-group-temperature",
+        "id": "f1e2d3c4b5a60005",
         "type": "ui_group",
         "name": "Temperature (°F)",
-        "tab": "ui-tab",
+        "tab": "f1e2d3c4b5a60003",
         "order": 2,
         "disp": true,
         "width": "12"
     },
     {
-        "id": "ui-group-humidity",
+        "id": "f1e2d3c4b5a60006",
         "type": "ui_group",
         "name": "Humidity (%)",
-        "tab": "ui-tab",
+        "tab": "f1e2d3c4b5a60003",
         "order": 3,
         "disp": true,
         "width": "12"
     },
     {
-        "id": "mqtt-in-pth",
+        "id": "f1e2d3c4b5a60007",
         "type": "mqtt in",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "pth/# subscribe",
         "topic": "pth/#",
         "qos": "0",
         "datatype": "json",
-        "broker": "mqtt-broker",
+        "broker": "f1e2d3c4b5a60002",
         "x": 120,
         "y": 160,
-        "wires": [["fn-extract-p", "fn-extract-t", "fn-extract-rh"]]
+        "wires": [["f1e2d3c4b5a60008", "f1e2d3c4b5a60009", "f1e2d3c4b5a6000a"]]
     },
     {
-        "id": "fn-extract-p",
+        "id": "f1e2d3c4b5a60008",
         "type": "function",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "Extract P",
         "func": "msg.topic = msg.payload.device;\nmsg.payload = msg.payload.P;\nreturn msg;",
         "outputs": 1,
         "x": 340,
         "y": 100,
-        "wires": [["chart-pressure"]]
+        "wires": [["f1e2d3c4b5a6000b"]]
     },
     {
-        "id": "fn-extract-t",
+        "id": "f1e2d3c4b5a60009",
         "type": "function",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "Extract T",
         "func": "msg.topic = msg.payload.device;\nmsg.payload = msg.payload.T;\nreturn msg;",
         "outputs": 1,
         "x": 340,
         "y": 160,
-        "wires": [["chart-temperature"]]
+        "wires": [["f1e2d3c4b5a6000c"]]
     },
     {
-        "id": "fn-extract-rh",
+        "id": "f1e2d3c4b5a6000a",
         "type": "function",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "Extract RH",
         "func": "msg.topic = msg.payload.device;\nmsg.payload = msg.payload.RH;\nreturn msg;",
         "outputs": 1,
         "x": 340,
         "y": 220,
-        "wires": [["chart-humidity"]]
+        "wires": [["f1e2d3c4b5a6000d"]]
     },
     {
-        "id": "chart-pressure",
+        "id": "f1e2d3c4b5a6000b",
         "type": "ui_chart",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "Pressure",
-        "group": "ui-group-pressure",
+        "group": "f1e2d3c4b5a60004",
         "order": 1,
         "width": "12",
         "height": "5",
@@ -142,11 +142,11 @@
         "wires": [[], []]
     },
     {
-        "id": "chart-temperature",
+        "id": "f1e2d3c4b5a6000c",
         "type": "ui_chart",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "Temperature",
-        "group": "ui-group-temperature",
+        "group": "f1e2d3c4b5a60005",
         "order": 1,
         "width": "12",
         "height": "5",
@@ -168,11 +168,11 @@
         "wires": [[], []]
     },
     {
-        "id": "chart-humidity",
+        "id": "f1e2d3c4b5a6000d",
         "type": "ui_chart",
-        "z": "tab-pth-hub",
+        "z": "f1e2d3c4b5a60001",
         "name": "Humidity",
-        "group": "ui-group-humidity",
+        "group": "f1e2d3c4b5a60006",
         "order": 1,
         "width": "12",
         "height": "5",
